@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordforge — fuse two words, forge a new one</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div id="brand">WORDFORGE<span id="brand-sub">fuse two words &middot; forge a new one</span></div>
+    <div id="scorebox">
+      <div class="stat"><span class="stat-label">SCORE</span><span id="score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">FORGED</span><span id="forged-count" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">COMBO</span><span id="combo" class="stat-value combo-value">&times;0</span><span id="combo-next" class="stat-next">next +0</span></div>
+      <div class="stat"><span class="stat-label">BEST</span><span id="best" class="stat-value">0</span></div>
+    </div>
+  </header>
+
+  <div id="timer-wrap"><div id="timer-bar"></div><span id="timer-text">90</span></div>
+
+  <!-- Title / how-to screen -->
+  <section id="screen-howto" class="screen">
+    <h1>WORDFORGE</h1>
+    <p class="tagline">Two little words walk into the forge&hellip; one bigger word walks out.</p>
+    <div class="example">
+      <span class="tile demo">SUN</span><span class="plus">+</span><span class="tile demo">FLOWER</span>
+      <span class="arrow">&rarr;</span><span class="tile forged demo">SUNFLOWER</span>
+      <span class="points">+90</span>
+    </div>
+    <ol class="rules">
+      <li><b>Click two word tiles</b> (or press keys <b>1&ndash;8</b>).</li>
+      <li>If they fuse into a <b>real compound word</b>, you score: word length &times; 10, plus a rarity bonus &mdash; rare words pay +40.</li>
+      <li>A wrong pair <b>shakes the forge</b> and costs 3 seconds.</li>
+      <li>Fuse in a row to build a <b>combo</b> — each unbroken fuse adds +10.</li>
+      <li>You have <b>90 seconds</b>. Forge as many words as you can.</li>
+    </ol>
+    <p class="controls">Mouse: click tiles &middot; Keyboard: 1&ndash;8 pick a tile, Esc clears a pick</p>
+    <button id="btn-start" class="big-btn">START FORGING</button>
+    <p class="hint">Three pairs hide in every hand &mdash; find them before the fire dies.</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen hidden">
+    <div id="feedback" class="feedback idle">Pick two tiles to fuse&hellip;</div>
+    <div id="hand" class="hand"></div>
+    <div id="tray-wrap">
+      <span class="tray-label">FORGED SO FAR</span>
+      <div id="tray" class="tray"><span class="tray-empty">Nothing forged yet &mdash; the anvil is waiting.</span></div>
+    </div>
+    <div class="status-strip">139 compound words in the forge &middot; every hand hides 3 pairs &middot; rare words pay +40 &middot; tier 3 is gold, tier 2 is silver</div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen hidden">
+    <h2>THE FIRE DIES DOWN</h2>
+    <div id="final-score" class="final-score">0</div>
+    <p id="final-line" class="final-line">You forged 0 words.</p>
+    <div id="final-words" class="final-words"></div>
+    <p id="final-best" class="final-best"></p>
+    <button id="btn-again" class="big-btn">FORGE AGAIN</button>
+  </section>
+
+  <footer id="foot">Wordforge &middot; a game of compound words &middot; all words are real English compounds</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
